@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumberPRO.ai — the AI agent for the lumber trade</title>
+<meta name="description" content="LumberPRO.ai is an AI agent for lumber dealers, yards and contractors: takeoffs, proposals, procurement, price projections and prospecting.">
+<meta property="og:title" content="LumberPRO.ai">
+<meta property="og:description" content="An AI agent for the lumber and building materials trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--accent:#B4410C;--ink:#1B1A17;--muted:#4A4740;--soft:#5A564D;--line:#D9D3C7;--ground:#F6F3EE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+a{color:var(--accent)}a:hover{color:#8A300A}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+.display{font-family:'Space Grotesk',sans-serif}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+.logo{font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+.btn{display:inline-block;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:600;font-size:16px}
+.btn-dark{background:var(--ink);color:#fff!important;font-weight:500;font-size:15px;padding:12px 18px}
+.btn-accent{background:var(--accent);color:#fff!important}
+.btn-ghost{background:#fff;color:var(--ink)!important;border:1px solid var(--line);font-weight:500}
+.hero{text-align:center;padding-top:96px;padding-bottom:112px}
+.pill{display:inline-block;margin:0 0 32px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:#fff}
+h1{margin:0;font-weight:700;font-size:clamp(44px,8vw,112px);line-height:1.1;letter-spacing:-.03em;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.25em}
+.pro{color:var(--accent)}
+.roll{display:inline-block;height:1.1em;overflow:hidden;text-align:left}
+.track{display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.track span{display:block;height:1.1em;white-space:pre}
+.tagline{margin:28px auto 0;max-width:640px;font-size:21px;line-height:1.5;color:var(--muted);min-height:32px;transition:opacity .25s}
+.ctas,.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.chips{gap:8px;margin-top:48px}
+.chips button{font:inherit;font-size:14px;font-weight:500;padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer;background:#fff;color:var(--muted);border:1px solid var(--line)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dark{background:var(--ink);color:var(--ground)}
+.section{padding-top:96px;padding-bottom:96px}
+.eyebrow{margin:0 0 12px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.dark .eyebrow{color:#E8A37D}
+h2{margin:0 0 48px;font-size:clamp(32px,4vw,48px);line-height:1.15;letter-spacing:-.02em;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{border:1px solid #3A3832;border-radius:12px;padding:28px 24px}
+.card h3{margin:0 0 12px;font-size:24px;font-weight:600}
+.card h3 span{color:#E8A37D}
+.card p{margin:0;font-size:16px;line-height:1.6;color:#C9C4B8}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px 32px}
+.groups h3{margin:0 0 16px;font-size:15px;font-weight:600;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.groups p{margin:0 0 12px;font-size:16px;line-height:1.5}
+.groups strong{font-weight:600}.groups span{color:var(--soft)}
+.closing{background:var(--accent);color:#fff;text-align:center}
+.closing h2{margin:0 auto 20px;font-size:clamp(40px,6vw,80px);line-height:1.05;letter-spacing:-.03em}
+.closing p{margin:0 auto 36px;max-width:560px;font-size:19px;line-height:1.5}
+.closing .btn{background:#fff;color:var(--ink)!important}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:var(--soft);padding-top:32px;padding-bottom:32px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.track,.tagline{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<a class="logo display" href="#top">Lumber<span class="pro">PRO</span>.ai</a>
+<nav aria-label="Main">
+<a href="#what">What it does</a>
+<a href="#next">Coming next</a>
+<a class="btn btn-dark" href="mailto:avi@lumberpro.ai">Get early access</a>
+</nav>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+<p class="pill">An AI agent for the lumber and building materials trade</p>
+<h1 class="display"><span class="sr-only">Lumber PRO, an AI agent for every part of the lumber business</span>
+<span aria-hidden="true">Lumber</span>
+<span aria-hidden="true" style="display:inline-flex"><span class="pro">PRO</span><span class="roll"><span class="track" id="track"></span></span></span>
+</h1>
+<p class="tagline" id="tagline" aria-live="polite"></p>
+<div class="ctas">
+<a class="btn btn-accent" href="mailto:avi@lumberpro.ai">Get early access</a>
+<a class="btn btn-ghost" href="#what">See what it does</a>
+</div>
+<div class="chips" id="chips"></div>
+</section>
+
+<section id="what" class="dark">
+<div class="wrap section">
+<p class="eyebrow">What it does</p>
+<h2 class="display">Five jobs that eat your day, handled by one agent</h2>
+<div class="cards">
+<div class="card"><h3 class="display"><span>PRO</span>cessing</h3><p>Turns blueprints into material takeoffs and quotes in minutes, not hours.</p></div>
+<div class="card"><h3 class="display"><span>PRO</span>posals</h3><p>Polished quotes your customers can review and sign.</p></div>
+<div class="card"><h3 class="display"><span>PRO</span>curement</h3><p>Compares supplier pricing and lead times so you buy at the right moment.</p></div>
+<div class="card"><h3 class="display"><span>PRO</span>jections</h3><p>Lumber and panel price forecasts you can plan and quote around.</p></div>
+<div class="card"><h3 class="display"><span>PRO</span>specting</h3><p>Finds contractors and builders and keeps the follow-ups coming.</p></div>
+</div>
+</div>
+</section>
+
+<section id="next" class="wrap section">
+<p class="eyebrow">Coming next</p>
+<h2 class="display">More PRO, from the counter to the job site</h2>
+<div class="groups">
+<div><h3>Selling and customers</h3>
+<p><strong>PROmotion</strong> <span>— ads, posts and customer emails</span></p>
+<p><strong>PROfiles</strong> <span>— customer history and pricing tiers</span></p>
+<p><strong>PROmos</strong> <span>— seasonal specials, ready to send</span></p>
+<p><strong>PROfit</strong> <span>— a margin check on every quote</span></p></div>
+<div><h3>Yard and operations</h3>
+<p><strong>PROducts</strong> <span>— specs, substitutes and add-ons</span></p>
+<p><strong>PROvisioning</strong> <span>— reorder points before you run out</span></p>
+<p><strong>PROmise dates</strong> <span>— delivery and lead times you can trust</span></p>
+<p><strong>PROduction</strong> <span>— cut lists for countertops and millwork</span></p></div>
+<div><h3>Jobs and builders</h3>
+<p><strong>PRO services</strong> <span>— installers, delivery and follow-up</span></p>
+<p><strong>PROjects</strong> <span>— every job from takeoff to delivery</span></p>
+<p><strong>PROforma</strong> <span>— quick job budgets for builders</span></p>
+<p><strong>PROtocols</strong> <span>— code and treated-lumber checks</span></p></div>
+<div><h3>Trust and training</h3>
+<p><strong>PRO sourcing</strong> <span>— the right mill, distributor or SKU</span></p>
+<p><strong>PROvenance</strong> <span>— FSC and where the wood came from</span></p>
+<p><strong>PROficiency</strong> <span>— training for new counter staff</span></p>
+<p><strong>PROtection</strong> <span>— warranty and damage claims, handled</span></p></div>
+</div>
+</section>
+
+<section class="closing">
+<div class="wrap section">
+<h2 class="display">Built for lumber PROs</h2>
+<p>Dealers, yards and the contractors they serve. Be first in line when it opens up.</p>
+<a class="btn" href="mailto:avi@lumberpro.ai">Get early access</a>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<span>© 2026 LumberPRO.ai</span>
+<a href="mailto:avi@lumberpro.ai">avi@lumberpro.ai</a>
+</footer>
+
+<script>
+(function(){
+var words=[
+['cessing','Turns blueprints into takeoffs and quotes in minutes.'],
+['posals','Polished quotes your customers can review and sign.'],
+['curement','Compares supplier pricing and lead times at a glance.'],
+['jections','Lumber and panel price forecasts you can act on.'],
+['specting','Finds contractors and keeps the follow-ups coming.']];
+var track=document.getElementById('track'),tag=document.getElementById('tagline'),chips=document.getElementById('chips');
+words.concat([words[0]]).forEach(function(w){var s=document.createElement('span');s.textContent=w[0];track.appendChild(s);});
+var buttons=words.map(function(w,k){var b=document.createElement('button');b.type='button';b.textContent='PRO'+w[0];b.onclick=function(){go(k);start();};chips.appendChild(b);return b;});
+var i=0,timer,reset;
+function go(k){clearTimeout(reset);i=k;track.style.transition='';track.style.transform='translateY(-'+(k*1.1)+'em)';var c=k%words.length;
+tag.style.opacity=0;setTimeout(function(){tag.textContent=words[c][1];tag.style.opacity=1;},200);
+buttons.forEach(function(b,j){b.setAttribute('aria-pressed',j===c?'true':'false');});
+if(k===words.length){reset=setTimeout(function(){track.style.transition='none';track.style.transform='translateY(0)';i=0;},650);}}
+function start(){clearInterval(timer);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){go(i+1);},2400);}
+go(0);start();
+})();
+</script>
+</body>
+</html>
