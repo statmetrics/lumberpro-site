@@ -58,12 +58,43 @@ h2{margin:0 0 48px;font-size:clamp(32px,4vw,48px);line-height:1.15;letter-spacin
 footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:var(--soft);padding-top:32px;padding-bottom:32px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.track,.tagline{transition:none}}
+
+.try{padding-top:96px;padding-bottom:96px;border-top:1px solid var(--line)}
+.try-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.try-copy p{margin:0 0 16px;font-size:18px;line-height:1.6;color:var(--muted)}
+.try-copy ul{margin:24px 0 0;padding:0;list-style:none}
+.try-copy li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
+.try-copy li span{color:var(--soft)}
+.chat{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(27,26,23,.04),0 8px 24px rgba(27,26,23,.06)}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.chat-dot{width:8px;height:8px;border-radius:50%;background:#2E7D32}
+.chat-head b{color:var(--ink);font-weight:600}
+.chat-tag{margin-left:auto;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--ground);color:var(--soft)}
+.chat-log{height:420px;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{max-width:88%;font-size:15.5px;line-height:1.55;padding:12px 15px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--ground);color:var(--ink);border-bottom-left-radius:4px}
+.msg.bot strong{color:var(--accent);font-weight:600}
+.calls{align-self:flex-start;display:flex;flex-direction:column;gap:4px;margin-bottom:-6px}
+.call{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);padding:4px 10px;border:1px dashed var(--line);border-radius:8px;background:#fff}
+.call::before{content:'▸ tool  ';color:var(--accent)}
+.typing{align-self:flex-start;color:var(--soft);font-size:14px;padding:4px 2px}
+.chat-ex{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.chat-ex button{font:inherit;font-size:13px;padding:7px 12px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.chat-ex button:hover{border-color:var(--ink);color:var(--ink)}
+.chat-form{display:flex;gap:8px;padding:12px 18px 16px}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.chat-form input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.chat-form button{font:inherit;font-weight:600;font-size:15px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.chat-note{margin:0;padding:0 18px 16px;font-size:12.5px;color:var(--soft)}
+@media (max-width:860px){.try-grid{grid-template-columns:1fr;gap:32px}.chat-log{height:380px}.chat-ex{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.chat-ex button{flex:0 0 auto}}
 </style>
 </head>
 <body>
 <header class="wrap">
 <a class="logo display" href="#top">Lumber<span class="pro">PRO</span>.ai</a>
 <nav aria-label="Main">
+<a href="#try">Try it</a>
 <a href="#what">What it does</a>
 <a href="#next">Coming next</a>
 <a class="btn btn-dark" href="mailto:info@lumberpro.ai">Get early access</a>
@@ -72,7 +103,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-s
 
 <main>
 <section id="top" class="wrap hero">
-<p class="pill">An AI agent for the lumber and building materials trade</p>
+<p class="pill">An AI agent for the small, independent lumber and building materials supplier</p>
 <h1 class="display"><span class="sr-only">Lumber PRO, an AI agent for every part of the lumber business</span>
 <span aria-hidden="true">Lumber</span>
 <span aria-hidden="true" style="display:inline-flex"><span class="pro">PRO</span><span class="roll"><span class="track" id="track"></span></span></span>
@@ -80,9 +111,37 @@ footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-s
 <p class="tagline" id="tagline" aria-live="polite"></p>
 <div class="ctas">
 <a class="btn btn-accent" href="mailto:info@lumberpro.ai">Get early access</a>
-<a class="btn btn-ghost" href="#what">See what it does</a>
+<a class="btn btn-ghost" href="#try">Try the demo</a>
 </div>
 <div class="chips" id="chips"></div>
+</section>
+
+<section id="try" class="wrap try">
+<div class="try-grid">
+<div class="try-copy">
+<p class="eyebrow">Try it</p>
+<h2 class="display" style="margin-bottom:24px">Ask the estimator</h2>
+<p>A first taste of LumberPRO: ask a counter question in plain English and watch the agent pick the right tool, run the numbers and show its work.</p>
+<p>This demo handles quantities. The full agent adds takeoffs from plans, quotes and your yard's pricing.</p>
+<ul>
+<li>Board feet <span>— any mix of sizes and lengths</span></li>
+<li>Sheathing <span>— 4x8 sheets for walls, roofs and floors</span></li>
+<li>Framing <span>— studs, plates and joists at any spacing</span></li>
+<li>Decking and porch T&amp;G <span>— board counts with culls</span></li>
+</ul>
+</div>
+<div class="chat" role="region" aria-label="LumberPRO estimator demo">
+<div class="chat-head"><span class="chat-dot" aria-hidden="true"></span><b>LumberPRO</b> estimator<span class="chat-tag">Demo</span></div>
+<div class="chat-log" id="lp-log" aria-live="polite"></div>
+<div class="chat-ex" id="lp-ex"></div>
+<form class="chat-form" id="lp-form" autocomplete="off">
+<label class="sr-only" for="lp-input">Ask a lumber question</label>
+<input id="lp-input" type="text" placeholder="e.g. Board feet in 25 pieces of 2x10x12" maxlength="300">
+<button type="submit">Ask</button>
+</form>
+<p class="chat-note">Demo for estimating only. Always double-check quantities before you order.</p>
+</div>
+</div>
 </section>
 
 <section id="what" class="dark">
@@ -120,7 +179,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-s
 <p><strong>PROtocols</strong> <span>— code and treated-lumber checks</span></p></div>
 <div><h3>Trust and training</h3>
 <p><strong>PRO sourcing</strong> <span>— the right mill, distributor or SKU</span></p>
-<p><strong>PROvenance</strong> <span>— FSC and where the wood came from</span></p>
+<p><strong>PROcounter</strong> <span>— instant answers for counter staff</span></p>
 <p><strong>PROficiency</strong> <span>— training for new counter staff</span></p>
 <p><strong>PROtection</strong> <span>— warranty and damage claims, handled</span></p></div>
 </div>
@@ -156,8 +215,295 @@ function go(k){clearTimeout(reset);i=k;track.style.transition='';track.style.tra
 tag.style.opacity=0;setTimeout(function(){tag.textContent=words[c][1];tag.style.opacity=1;},200);
 buttons.forEach(function(b,j){b.setAttribute('aria-pressed',j===c?'true':'false');});
 if(k===words.length){reset=setTimeout(function(){track.style.transition='none';track.style.transform='translateY(0)';i=0;},650);}}
-function start(){clearInterval(timer);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){go(i+1);},2400);}
+function start(){clearInterval(timer);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){go(i+1);},3500);}
 go(0);start();
+})();
+</script>
+
+<script>
+// LumberPRO demo estimator agent: reads a plain-English question, picks a tool,
+// runs it, and explains the answer. No AI model and no server, so answers are exact.
+var LPAgent = (function () {
+  var WASTE = 0.10;
+
+  function num(s) {
+    if (s == null) return NaN;
+    s = String(s).trim();
+    var m = s.match(/^(\d+)\s*-\s*(\d+)\/(\d+)$/) || s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+    if (m) return +m[1] + m[2] / m[3];
+    m = s.match(/^(\d+)\/(\d+)$/);
+    if (m) return m[1] / m[2];
+    return parseFloat(s);
+  }
+  function fmt(n) {
+    var r = Math.round(n * 100) / 100;
+    return r.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+  function inch(n) {
+    var whole = Math.floor(n + 1e-9), frac = n - whole;
+    var map = [[0, ''], [0.125, '1/8'], [0.1875, '3/16'], [0.25, '1/4'], [0.375, '3/8'], [0.5, '1/2'],
+      [0.625, '5/8'], [0.75, '3/4'], [0.875, '7/8']];
+    for (var i = 0; i < map.length; i++) {
+      if (Math.abs(frac - map[i][0]) < 0.01) {
+        if (!map[i][1]) return whole + '"';
+        return (whole ? whole + '-' : '') + map[i][1] + '"';
+      }
+    }
+    return fmt(n) + '"';
+  }
+  function a(n) { return /^(8|11|18)/.test(String(n)) ? 'an ' : 'a '; }
+  function withWaste(n) { return Math.round(n * (1 + WASTE)); }
+
+  // Nominal → actual dressed sizes (softwood dimensional and boards)
+  var ACTUAL_T = { '1': 0.75, '5/4': 1, '2': 1.5, '3': 2.5, '4': 3.5, '6': 5.5 };
+  var ACTUAL_W = { '2': 1.5, '3': 2.5, '4': 3.5, '6': 5.5, '8': 7.25, '10': 9.25, '12': 11.25 };
+
+  function clean(q) {
+    return q.toLowerCase()
+      .replace(/[×✕]/g, 'x')
+      .replace(/(\d)\s*(?:inches|inch|in\b|")/g, '$1"')
+      .replace(/[’′]/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Board sizes like 2x10, 5/4x6, 2x10x12, 2x10x12'
+  var BOARD = /(?:^|[^\d\/])(5\/4|[1-6])\s*x\s*(2|3|4|6|8|10|12)(?:\s*x\s*(\d{1,2})\s*(?:'|ft|feet|foot)?)?(?![\d\/"])/g;
+  function boards(q) {
+    var out = [], m;
+    BOARD.lastIndex = 0;
+    while ((m = BOARD.exec(q))) out.push({ t: m[1], w: m[2], len: m[3] ? +m[3] : null, index: m.index, text: m[0] });
+    return out;
+  }
+  // Area dimensions like 12' x 8', 24'x8', 12 by 16, 12 ft x 16 ft
+  function areaDims(q) {
+    var stripped = q.replace(/\b4\s*x\s*(8|9|10|12)\b(?=\s*(?:'|ft)?\s*(?:sheet|sheets|panel|panels|plywood|osb|drywall|cdx))/g, ' ')
+      .replace(/(^|[^\d\/'])(5\/4|[1-6])\s*x\s*(2|3|4|6|8|10|12)(?:\s*x\s*\d{1,2}\s*(?:'|ft|feet|foot)?)?(?![\d"])/g, '$1 ');
+    var m = stripped.match(/(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?\s*(?:long|wide|deep|tall|high)?\s*(?:x|by)\s*(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)?/);
+    return m ? [+m[1], +m[2]] : null;
+  }
+  function feetBefore(q, word) {
+    var re = new RegExp("(\\d+(?:\\.\\d+)?)\\s*(?:'|ft|feet|foot|-foot|-ft)?\\s*(?:long\\s*)?(?:[a-z]+\\s){0,2}" + word);
+    var m = q.match(re);
+    return m ? +m[1] : null;
+  }
+  function onCenter(q) {
+    var m = q.match(/(12|16|19\.2|24)\s*"?\s*(?:o\.?\s?c\.?|on center|on-center)/);
+    return m ? +m[1] : 16;
+  }
+  function count(q) {
+    var m = q.match(/(\d+)\s*(?:pcs?\.?|pieces?|boards?|sticks?)?\s*(?:of\s*)?(?:5\/4|[1-6])\s*x/);
+    return m ? +m[1] : 1;
+  }
+
+  // ---------- Tools ----------
+  var tools = {
+    board_feet: function (t, w, len, qty) {
+      var per = num(t) * num(w) * len / 12;
+      return { per: per, total: per * qty };
+    },
+    sheets: function (aFt, bFt, sw, sh) {
+      var area = aFt * bFt, sheetArea = sw * sh;
+      var exact = area / sheetArea;
+      return { area: area, sheetArea: sheetArea, exact: exact, order: Math.ceil(exact * (1 + WASTE)) };
+    },
+    studs: function (lenFt, oc) {
+      var spaces = Math.ceil(lenFt * 12 / oc - 1e-9);
+      return { spaces: spaces, studs: spaces + 1 };
+    },
+    joists: function (lenFt, oc) {
+      var spaces = Math.ceil(lenFt * 12 / oc - 1e-9);
+      return { spaces: spaces, joists: spaces + 1 };
+    },
+    courses: function (coverFt, faceIn) {
+      var exact = coverFt * 12 / faceIn;
+      var n = Math.ceil(exact - 1e-9);
+      return { exact: exact, boards: n, order: withWaste(n) };
+    }
+  };
+
+  function step(name, args) { return name + '(' + args.join(', ') + ')'; }
+
+  // ---------- Intents ----------
+  function actualSize(q) {
+    if (!/actual|real size|really|dressed|true size|measure/.test(q)) return null;
+    var b = boards(q);
+    if (!b.length) return null;
+    var lines = [], calls = [];
+    b.forEach(function (x) {
+      var t = ACTUAL_T[x.t], w = ACTUAL_W[x.w];
+      if (t == null || w == null) return;
+      calls.push(step('actual_size', [x.t + 'x' + x.w]));
+      lines.push('A ' + x.t + 'x' + x.w + ' is actually ' + inch(t) + ' × ' + inch(w) + '.');
+    });
+    if (!lines.length) return null;
+    lines.push('Nominal sizes are the rough-sawn size before the lumber is dried and planed smooth.');
+    return { calls: calls, text: lines.join(' ') };
+  }
+
+  function sheetsIntent(q) {
+    if (!/sheet|sheathing|sheathe|plywood|osb|cdx|drywall|panels?\b/.test(q)) return null;
+    var sw = 4, sh = 8, sm = q.match(/\b4\s*x\s*(8|9|10|12)\b/);
+    if (sm) sh = +sm[1];
+    var d = areaDims(q), sq = q.match(/(\d[\d,]*)\s*(?:sq\.?\s*ft|square feet|sf\b)/);
+    var area;
+    if (sq) area = +sq[1].replace(/,/g, '');
+    else if (d) area = d[0] * d[1];
+    else if (/how many square feet|square feet (?:does|in|is)|cover/.test(q) && sm) {
+      return { calls: [step('sheet_area', [sw + 'x' + sh])], text: 'One ' + sw + 'x' + sh + ' sheet covers ' + (sw * sh) + ' square feet (' + sw + ' ft × ' + sh + ' ft).' };
+    } else return { ask: 'What size is the area? For example: "How many 4x8 sheets for a 12\' x 8\' wall?"' };
+    var r = tools.sheets(area, 1, sw, sh);
+    var text = (d && !sq ? d[0] + "' × " + d[1] + "' = " : '') + fmt(area) + ' sq ft ÷ ' + r.sheetArea + ' sq ft per ' + sw + 'x' + sh + ' sheet = ' + (Number.isInteger(Math.round(r.exact * 100) / 100) ? '**' + fmt(r.exact) + ' sheets**' : fmt(r.exact) + ' sheets') + '.';
+    var need = Math.ceil(r.exact - 1e-9);
+    text += (Math.abs(r.exact - need) > 0.01 ? ' Round up: **' + need + ' sheets**.' : '') + ' Add extra if the customer wants some for cuts and waste.';
+    if (/wall/.test(q) && !/opening|window|door/.test(q)) text += ' That assumes no window or door openings. Big openings bring the count down a little.';
+    return { calls: [step('sheet_count', [fmt(area) + ' sq ft', sw + 'x' + sh])], text: text };
+  }
+
+  function studsIntent(q) {
+    if (!/stud/.test(q)) return null;
+    var len = feetBefore(q, '(?:wall|long)') || (areaDims(q) || [])[0];
+    if (!len) return { ask: 'How long is the wall? For example: "Studs for a 10\' wall at 16\\" on center."' };
+    var oc = onCenter(q), r = tools.studs(len, oc);
+    var hm = q.match(/(\d+)\s*(?:'|ft|feet|foot)?\s*(?:tall|high|ceiling|height)/);
+    var h = hm ? +hm[1] : null;
+    var precut = { 8: '92-5/8"', 9: '104-5/8"', 10: '116-5/8"' }[h];
+    var text = fmt(len * 12) + '" ÷ ' + oc + '" on center = ' + r.spaces + ' spaces, so **' + r.studs + ' studs** (one more stud than spaces).';
+    text += ' Add 1–2 more for each corner or wall intersection, and for blocking.';
+    if (precut) text += ' For ' + a(h) + h + "' wall, use " + precut + ' precut studs.';
+    var plates = Math.ceil(len - 1e-9);
+    text += ' Plates: one bottom plate and a double top plate, so 3 pieces of 2x4 at ' + plates + "' (or " + fmt(len * 3) + ' linear feet).';
+    return { calls: [step('stud_count', [len + "' wall", oc + '" o.c.'])], text: text };
+  }
+
+  function joistsIntent(q) {
+    if (!/joist|rafter/.test(q)) return null;
+    var what = /rafter/.test(q) ? 'rafters' : 'joists';
+    var d = areaDims(q);
+    var len = feetBefore(q, '(?:long|deck|floor|wide|span|run)') || (d ? Math.max(d[0], d[1]) : null);
+    if (!len) return { ask: 'How long is the run the ' + what + ' are spaced along? For example: "Joists for a 16\' deck at 16\\" on center."' };
+    var oc = onCenter(q), r = tools.joists(len, oc);
+    var text = fmt(len * 12) + '" ÷ ' + oc + '" on center = ' + r.spaces + ' spaces, so **' + r.joists + ' ' + what + '**, counting both ends.';
+    text += ' Rim and band boards are extra.';
+    return { calls: [step(what === 'joists' ? 'joist_count' : 'rafter_count', [len + "'", oc + '" o.c.'])], text: text };
+  }
+
+  function tongueGroove(q) {
+    if (!/tongue|t\s*&\s*g|t and g|\btg\b|porch floor|beadboard/.test(q)) return null;
+    var d = areaDims(q);
+    if (!d) return { ask: 'What are the porch or floor dimensions? For example: "5/4x3 T&G for a 24\' x 8\' porch."' };
+    var b = boards(q)[0];
+    var face = b && +b.w <= 3 ? 2.25 : 3.25;
+    var len = Math.max(d[0], d[1]), depth = Math.min(d[0], d[1]);
+    var r = tools.courses(len, face);
+    var bl = b && b.len ? b.len : null;
+    var text = 'Run the boards the ' + depth + "' way, out from the house, across the " + len + "' length.";
+    text += ' A ' + (b ? b.t + 'x' + b.w : 'T&G') + ' board covers about ' + inch(face) + ' of face, so ' + len + "' × 12 = " + fmt(len * 12) + '" ÷ ' + face + '" = ' + fmt(r.exact) + (Math.abs(r.exact - r.boards) > 0.01 ? ', rounded up to ' + r.boards : '') + ' boards.';
+    text += ' Suggest ordering **' + Math.round(r.boards * 1.08) + ' boards** to allow for a few culls. Add more if the customer wants extra for waste.';
+    if (bl && bl <= depth) text += ' Heads up: ' + bl + "' boards on " + a(depth) + depth + "' deep porch leave nothing for an overhang or a square trim cut. Go with " + (depth + 2) + "' boards.";
+    else if (!bl) text += ' Order boards at least ' + (depth + 2) + "' long so you can overhang the edge and trim square.";
+    text += ' Face width varies a little by mill, so check it on the boards you stock.';
+    return { calls: [step('course_count', [len + "' to cover", inch(face) + ' face', '+culls'])], text: text };
+  }
+
+  function decking(q) {
+    if (!/deck(?:ing)? board|decking|deck\b/.test(q) || /joist/.test(q)) return null;
+    var d = areaDims(q);
+    if (!d) return null;
+    var b = boards(q)[0] || { t: '5/4', w: '6' };
+    var face = ACTUAL_W[b.w] || 5.5, gap = 0.1875, eff = face + gap;
+    var run = q.match(/(?:running|run|runs)\s*(?:the\s*)?(\d+)\s*(?:'|ft|feet|foot)?/);
+    var along = run ? +run[1] : Math.max(d[0], d[1]);
+    var cover = along === d[0] ? d[1] : d[0];
+    var r = tools.courses(cover, eff);
+    var text = 'Boards run the ' + along + "' way, so they stack across " + cover + "' (" + fmt(cover * 12) + '").';
+    text += ' A ' + b.t + 'x' + b.w + ' is ' + inch(face) + ' wide, plus about a 3/16" gap = ' + inch(eff) + ' per board.';
+    text += ' ' + fmt(cover * 12) + ' ÷ ' + fmt(eff) + ' = ' + fmt(r.exact) + ', so **' + r.boards + " boards at " + along + "'**.";
+    text += ' Suggest ordering **' + Math.round(r.boards * 1.08) + '** to allow for a few culls. Add more if the customer wants extra for waste.';
+    return { calls: [step('course_count', [cover + "' to cover", inch(eff) + ' per board', '+culls'])], text: text };
+  }
+
+  function boardFeetIntent(q) {
+    var b = boards(q);
+    var linear = q.match(/(\d[\d,]*)\s*(?:linear|lineal|lin\.?)\s*(?:feet|ft|foot)\s*(?:of\s*)?(5\/4|[1-6])\s*x\s*(2|3|4|6|8|10|12)/);
+    if (linear) {
+      var lf = +linear[1].replace(/,/g, '');
+      var r = tools.board_feet(linear[2], linear[3], lf, 1);
+      return {
+        calls: [step('board_feet', [linear[2], linear[3], lf + ' LF'])],
+        text: 'Board feet use nominal sizes: ' + linear[2] + ' × ' + linear[3] + ' × ' + fmt(lf) + ' ÷ 12 = **' + fmt(r.total) + ' BF**.'
+      };
+    }
+    if (!/board f|\bbf\b|bd\.? ?ft|fbm/.test(q) && !(b.length && b[0].len)) return null;
+    var withLen = b.filter(function (x) { return x.len; });
+    if (!withLen.length) return { ask: 'What length are the boards? For example: "Board feet in 25 pieces of 2x10x12."' };
+    var calls = [], parts = [], grand = 0;
+    withLen.forEach(function (x, i) {
+      var seg = q.slice(i === 0 ? 0 : withLen[i - 1].index + withLen[i - 1].text.length, x.index + x.text.length);
+      var qty = count(seg);
+      var r = tools.board_feet(x.t, x.w, x.len, qty);
+      grand += r.total;
+      calls.push(step('board_feet', [x.t, x.w, x.len + "'", 'qty ' + qty]));
+      var single = withLen.length === 1;
+      var tot = single ? '**' + fmt(r.total) + ' BF**' : fmt(r.total) + ' BF';
+      parts.push(x.t + ' × ' + x.w + ' × ' + x.len + ' ÷ 12 = ' + (qty > 1 ? fmt(r.per) + ' BF per piece; ' + qty + ' pieces × ' + fmt(r.per) + ' = ' + tot : tot));
+    });
+    var text = 'Board feet use nominal sizes: ' + parts.join('. ') + '.';
+    if (withLen.length > 1) text += ' Total: **' + fmt(grand) + ' BF**.';
+    return { calls: calls, text: text };
+  }
+
+  function smallTalk(q) {
+    if (/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(q)) {
+      return { calls: [], text: 'Hi! I\'m the LumberPRO estimator demo. Ask me about board feet, sheathing, studs, joists, decking or T&G porch flooring.' };
+    }
+    if (/price|cost|how much (?:is|does|for)|quote|in stock|deliver|\bopen\b|hours/.test(q)) {
+      return { calls: [], text: 'This demo doesn\'t have live pricing, stock or delivery. The full LumberPRO agent will connect to your yard\'s system for that. For now I can work out quantities: board feet, sheets, studs, joists, decking and T&G.' };
+    }
+    return null;
+  }
+
+  var intents = [smallTalk, actualSize, tongueGroove, decking, sheetsIntent, studsIntent, joistsIntent, boardFeetIntent];
+
+  function answer(raw) {
+    var q = clean(raw || '');
+    if (!q) return { calls: [], text: 'Ask me a lumber question to get started.' };
+    for (var i = 0; i < intents.length; i++) {
+      var r = intents[i](q);
+      if (r) {
+        if (r.ask) return { calls: [], text: r.ask };
+        return r;
+      }
+    }
+    return {
+      calls: [],
+      text: 'I\'m a demo, so I only handle estimating math for now: board feet, sheathing, studs, joists, decking and T&G porch flooring. Try one of the examples below.'
+    };
+  }
+
+  return { answer: answer, _tools: tools };
+})();
+
+(function(){
+var log=document.getElementById('lp-log'),form=document.getElementById('lp-form'),input=document.getElementById('lp-input'),ex=document.getElementById('lp-ex');
+var examples=['Board feet in 25 pieces of 2x10x12','How many 4x8 sheets for a 12\' x 8\' wall?','Studs for a 10\' wall, 8\' tall, 16" on center','5/4x6 decking for a 12\' x 16\' deck','5/4x3x8\' T&G for a 24\' x 8\' porch','Actual size of a 2x10?'];
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function rich(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');}
+function add(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function ask(q){
+  q=q.trim(); if(!q) return;
+  add('msg user',esc(q)); input.value='';
+  var t=add('typing','Working it out…');
+  var r=LPAgent.answer(q);
+  setTimeout(function(){
+    t.remove();
+    if(r.calls&&r.calls.length){add('calls',r.calls.map(function(c){return '<span class="call">'+esc(c)+'</span>';}).join(''));}
+    add('msg bot',rich(r.text));
+  },450);
+}
+examples.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=function(){ask(e);};ex.appendChild(b);});
+form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
+add('msg bot','Hi! I\'m the LumberPRO estimator demo. Ask me a quantity question, or tap an example below.');
 })();
 </script>
 </body>
